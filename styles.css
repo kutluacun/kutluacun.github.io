@@ -340,6 +340,10 @@ button:focus-visible {
   line-height: 1.76;
   color: var(--ink);
   max-width: 58ch;
+  text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 
 .bio-prose p:last-child {
