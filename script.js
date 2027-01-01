@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Kutlu Acun — Academic Website Interactions
+   Kutlu Acun — Academic Website Tab Navigation & Interactions
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  /* 1. Color Theme Toggle (defaults to Light Archival Mode) */
+  /* 1. Pure White / Pure Black Theme Toggle */
   const root = document.documentElement;
   const themeToggle = document.getElementById('theme-toggle');
   const savedTheme = localStorage.getItem('theme');
@@ -27,66 +27,81 @@
   const menuToggle = document.getElementById('menu-toggle');
   const primaryNav = document.getElementById('primary-nav');
 
+  function closeMobileNav() {
+    if (primaryNav && menuToggle) {
+      primaryNav.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+
   if (menuToggle && primaryNav) {
     menuToggle.addEventListener('click', function () {
       const isOpen = primaryNav.classList.toggle('is-open');
       menuToggle.setAttribute('aria-expanded', String(isOpen));
     });
-
-    primaryNav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        primaryNav.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
   }
 
-  /* 3. Single-Active Scroll-Spy */
-  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-  const sectionPairs = navLinks
-    .map(function (link) {
-      const id = link.getAttribute('href');
-      const el = id && id.startsWith('#') ? document.querySelector(id) : null;
-      return el ? { link: link, el: el } : null;
-    })
-    .filter(Boolean);
+  /* 3. Non-Scrolling Tab Switcher */
+  const validTabs = ['about', 'research', 'presentations', 'experience', 'cv'];
+  const tabLinks = Array.from(document.querySelectorAll('[data-tab]'));
+  const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
 
-  let ticking = false;
-  function updateActiveNav() {
-    ticking = false;
-    if (sectionPairs.length === 0) return;
+  function activateTab(tabName, updateHash) {
+    const target = validTabs.indexOf(tabName) !== -1 ? tabName : 'about';
 
-    const scrollBottom = window.scrollY + window.innerHeight;
-    const docHeight = document.documentElement.scrollHeight;
-    let activePair = sectionPairs[0];
+    tabLinks.forEach(function (link) {
+      const isActive = link.getAttribute('data-tab') === target;
+      link.classList.toggle('is-active', isActive);
+      link.setAttribute('aria-selected', String(isActive));
+    });
 
-    if (docHeight - scrollBottom < 40) {
-      activePair = sectionPairs[sectionPairs.length - 1];
-    } else {
-      const marker = window.scrollY + Math.max(140, Math.round(window.innerHeight * 0.28));
-      for (let i = 0; i < sectionPairs.length; i++) {
-        if (sectionPairs[i].el.offsetTop <= marker) {
-          activePair = sectionPairs[i];
-        }
+    tabPanels.forEach(function (panel) {
+      const isTarget = panel.id === 'panel-' + target;
+      if (isTarget) {
+        panel.removeAttribute('hidden');
+      } else {
+        panel.setAttribute('hidden', '');
+      }
+    });
+
+    if (updateHash) {
+      const newHash = '#' + target;
+      if (window.location.hash !== newHash) {
+        history.replaceState(null, '', newHash);
       }
     }
 
-    sectionPairs.forEach(function (pair) {
-      pair.link.classList.toggle('is-active', pair === activePair);
-    });
+    if (window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    closeMobileNav();
   }
 
-  window.addEventListener(
-    'scroll',
-    function () {
-      if (!ticking) {
-        window.requestAnimationFrame(updateActiveNav);
-        ticking = true;
-      }
-    },
-    { passive: true }
-  );
-  updateActiveNav();
+  /* Bind header tabs */
+  tabLinks.forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      activateTab(link.getAttribute('data-tab'), true);
+    });
+  });
+
+  /* Bind brand link & internal tab triggers (e.g. Curriculum Vitae button) */
+  document.querySelectorAll('[data-tab-trigger]').forEach(function (trigger) {
+    trigger.addEventListener('click', function (event) {
+      event.preventDefault();
+      activateTab(trigger.getAttribute('data-tab-trigger'), true);
+    });
+  });
+
+  /* Support deep links (e.g. #research) and browser history */
+  function syncTabFromHash() {
+    const hash = window.location.hash.replace(/^#/, '');
+    activateTab(hash || 'about', false);
+  }
+
+  window.addEventListener('hashchange', syncTabFromHash);
+  syncTabFromHash();
 
   /* 4. Copy Helpers */
   function copyText(text, button, defaultLabel) {

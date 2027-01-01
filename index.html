@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://kutluacun.github.io/">
 
   <!-- Minimalist Serif Monogram Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23003865'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='27' font-weight='500' fill='%23FCFBFA' letter-spacing='1'%3EKA%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23003865'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='27' font-weight='500' fill='%23FFFFFF' letter-spacing='1'%3EKA%3C/text%3E%3C/svg%3E">
 
   <!-- Classical Editorial Typography: Newsreader + Source Sans 3 + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,24 +56,34 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Top University Accent Bar & Sticky Navigation -->
-  <header class="site-header" id="top">
+  <!-- Top University Accent Bar & Tab Navigation -->
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Kutlu Acun Home">Kutlu Acun</a>
+      <a class="brand" href="#about" data-tab-trigger="about" aria-label="Kutlu Acun — About">Kutlu Acun</a>
 
       <div class="header-right">
         <nav class="site-nav" id="primary-nav" aria-label="Primary Navigation">
-          <ul class="nav-list">
-            <li><a href="#about" class="nav-link is-active">About</a></li>
-            <li><a href="#research" class="nav-link">Research</a></li>
-            <li><a href="#presentations" class="nav-link">Presentations</a></li>
-            <li><a href="#experience" class="nav-link">Teaching &amp; Experience</a></li>
-            <li><a href="#cv" class="nav-link">CV</a></li>
+          <ul class="nav-list" role="tablist">
+            <li role="presentation">
+              <a href="#about" id="tab-about" class="nav-link is-active" role="tab" aria-selected="true" aria-controls="panel-about" data-tab="about">About</a>
+            </li>
+            <li role="presentation">
+              <a href="#research" id="tab-research" class="nav-link" role="tab" aria-selected="false" aria-controls="panel-research" data-tab="research">Research</a>
+            </li>
+            <li role="presentation">
+              <a href="#presentations" id="tab-presentations" class="nav-link" role="tab" aria-selected="false" aria-controls="panel-presentations" data-tab="presentations">Presentations</a>
+            </li>
+            <li role="presentation">
+              <a href="#experience" id="tab-experience" class="nav-link" role="tab" aria-selected="false" aria-controls="panel-experience" data-tab="experience">Teaching &amp; Experience</a>
+            </li>
+            <li role="presentation">
+              <a href="#cv" id="tab-cv" class="nav-link" role="tab" aria-selected="false" aria-controls="panel-cv" data-tab="cv">CV</a>
+            </li>
           </ul>
         </nav>
 
         <div class="header-actions">
-          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle color theme">
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch between white and black background" title="Switch white / black theme">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -95,13 +105,15 @@
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- Opening Academic Masthead & Scholar Dossier -->
-    <section class="hero section" id="about" aria-labelledby="scholar-name">
+  <main id="main-content" class="site-main">
+    <!-- ================================================================
+         TAB 1: ABOUT
+         ================================================================ -->
+    <section class="tab-panel hero" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
       <div class="container hero-layout">
         <div class="hero-main">
           <p class="eyebrow">University of Glasgow · Glasgow, United Kingdom</p>
-          <h1 class="scholar-name" id="scholar-name">Kutlu Acun</h1>
+          <h1 class="scholar-name">Kutlu Acun</h1>
           <p class="scholar-role">Ph.D. Candidate in Political Science</p>
           <div class="title-rule" aria-hidden="true"></div>
 
@@ -115,10 +127,10 @@
           </div>
 
           <div class="hero-actions">
-            <a class="btn-academic" href="#cv">
+            <a class="btn-academic" href="#cv" data-tab-trigger="cv">
               <span>Curriculum Vitae</span>
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10 4v12M5 11l5 5 5-5"></path>
+                <path d="M4 10h12M11 5l5 5-5 5"></path>
               </svg>
             </a>
 
@@ -185,11 +197,13 @@
       </div>
     </section>
 
-    <!-- Research & Working Papers -->
-    <section class="section" id="research" aria-labelledby="heading-research">
+    <!-- ================================================================
+         TAB 2: RESEARCH
+         ================================================================ -->
+    <section class="tab-panel page-section" id="panel-research" role="tabpanel" aria-labelledby="tab-research" hidden>
       <div class="container">
         <div class="section-header">
-          <h2 id="heading-research">Research &amp; Working Papers</h2>
+          <h1 class="page-heading">Research &amp; Working Papers</h1>
         </div>
 
         <div class="paper-ledger">
@@ -199,9 +213,9 @@
               <span class="paper-year">Working Paper</span>
             </div>
             <div class="paper-body">
-              <h3 class="paper-title">
+              <h2 class="paper-title">
                 When Can Federalism Constrain Democratic Backsliding? Subnational Authority and Party Competition
-              </h3>
+              </h2>
               <p class="paper-authors">Sole-authored</p>
               <p class="paper-keywords">
                 <span>Topics:</span> Federalism · Subnational Authority · Democratic Backsliding · Party Competition
@@ -232,9 +246,9 @@
               <span class="paper-year">Working Paper</span>
             </div>
             <div class="paper-body">
-              <h3 class="paper-title">
+              <h2 class="paper-title">
                 Establishment Parties in Opposition: The Congress Party (INC) and the Republican People's Party (CHP) in Comparative Perspective
-              </h3>
+              </h2>
               <p class="paper-authors">With Prof. Kürşat Çınar</p>
               <p class="paper-keywords">
                 <span>Topics:</span> Establishment Parties · Opposition Politics · Indian Politics (INC) · Turkish Politics (CHP)
@@ -268,18 +282,20 @@
       </div>
     </section>
 
-    <!-- Conference Presentations -->
-    <section class="section section-alt" id="presentations" aria-labelledby="heading-presentations">
+    <!-- ================================================================
+         TAB 3: PRESENTATIONS
+         ================================================================ -->
+    <section class="tab-panel page-section" id="panel-presentations" role="tabpanel" aria-labelledby="tab-presentations" hidden>
       <div class="container">
         <div class="section-header">
-          <h2 id="heading-presentations">Conference Presentations</h2>
+          <h1 class="page-heading">Conference Presentations</h1>
         </div>
 
         <ol class="ledger-list">
           <li class="ledger-item">
             <div class="ledger-year">2026</div>
             <div class="ledger-content">
-              <h3 class="ledger-venue">General Conference of the European Consortium for Political Research (ECPR)</h3>
+              <h2 class="ledger-venue">General Conference of the European Consortium for Political Research (ECPR)</h2>
               <p class="ledger-desc">
                 “Establishment Parties in Opposition: A Comparative Perspective on the Cases of the Congress Party (INC) in India and the Republican People's Party (CHP) in Turkey,” with Prof. Kürşat Çınar.
               </p>
@@ -289,7 +305,7 @@
           <li class="ledger-item">
             <div class="ledger-year">2026</div>
             <div class="ledger-content">
-              <h3 class="ledger-venue">Scotland Network of Turkish Politics</h3>
+              <h2 class="ledger-venue">Scotland Network of Turkish Politics</h2>
               <p class="ledger-desc">
                 “Federalism, Subnational Autonomy, and Democratic Backsliding: A Large-N Analysis.”
               </p>
@@ -299,7 +315,7 @@
           <li class="ledger-item">
             <div class="ledger-year">2025</div>
             <div class="ledger-content">
-              <h3 class="ledger-venue">Turkish Political Science Association</h3>
+              <h2 class="ledger-venue">Turkish Political Science Association</h2>
               <p class="ledger-desc">
                 “Establishment and Anti-establishment Parties: The Cases of India and Turkey.”
               </p>
@@ -309,16 +325,18 @@
       </div>
     </section>
 
-    <!-- Teaching & Experience -->
-    <section class="section" id="experience" aria-labelledby="heading-experience">
+    <!-- ================================================================
+         TAB 4: TEACHING & EXPERIENCE
+         ================================================================ -->
+    <section class="tab-panel page-section" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
       <div class="container">
         <div class="section-header">
-          <h2 id="heading-experience">Teaching &amp; Experience</h2>
+          <h1 class="page-heading">Teaching &amp; Experience</h1>
         </div>
 
         <div class="two-col-grid">
           <div class="exp-column">
-            <h3 class="column-heading">Academic &amp; Teaching</h3>
+            <h2 class="column-heading">Academic &amp; Teaching</h2>
             <div class="exp-entry">
               <div class="exp-head">
                 <span class="exp-role">Teaching Assistant</span>
@@ -333,7 +351,7 @@
           </div>
 
           <div class="exp-column">
-            <h3 class="column-heading">Research &amp; Analytical</h3>
+            <h2 class="column-heading">Research &amp; Analytical</h2>
             <div class="exp-entry">
               <div class="exp-head">
                 <span class="exp-role">Data Analyst</span>
@@ -354,11 +372,13 @@
       </div>
     </section>
 
-    <!-- Curriculum Vitae -->
-    <section class="section section-alt" id="cv" aria-labelledby="heading-cv">
+    <!-- ================================================================
+         TAB 5: CURRICULUM VITAE (Complete Standalone Document)
+         ================================================================ -->
+    <section class="tab-panel page-section" id="panel-cv" role="tabpanel" aria-labelledby="tab-cv" hidden>
       <div class="container">
         <div class="section-header section-header-split">
-          <h2 id="heading-cv">Curriculum Vitae</h2>
+          <h1 class="page-heading">Curriculum Vitae</h1>
           <button type="button" class="btn-outline print-btn" id="print-cv-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 6 2 18 2 18 9"></polyline>
@@ -370,9 +390,20 @@
         </div>
 
         <div class="cv-document">
+          <div class="cv-print-masthead">
+            <div class="cv-print-left">
+              <p class="cv-print-name">Kutlu Acun</p>
+              <p class="cv-print-role">Ph.D. Candidate in Political Science</p>
+            </div>
+            <div class="cv-print-right">
+              <p>University of Glasgow · Glasgow, United Kingdom</p>
+              <p>k.acun.1@research.gla.ac.uk · linkedin.com/in/kutluacun</p>
+            </div>
+          </div>
+
           <!-- Education -->
           <div class="cv-block">
-            <h3 class="cv-block-title">Education</h3>
+            <h2 class="cv-block-title">Education</h2>
             <ul class="cv-entries">
               <li class="cv-row">
                 <span class="cv-year">2025–</span>
@@ -401,9 +432,78 @@
             </ul>
           </div>
 
+          <!-- Working Papers -->
+          <div class="cv-block">
+            <h2 class="cv-block-title">Working Papers</h2>
+            <ul class="cv-entries">
+              <li class="cv-row">
+                <span class="cv-year">Under Review</span>
+                <div class="cv-detail">
+                  “When Can Federalism Constrain Democratic Backsliding? Subnational Authority and Party Competition.”
+                </div>
+              </li>
+              <li class="cv-row">
+                <span class="cv-year">Under Review</span>
+                <div class="cv-detail">
+                  “Establishment Parties in Opposition: The Congress Party (INC) and the Republican People's Party (CHP) in Comparative Perspective,” with Prof. Kürşat Çınar.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Presentations -->
+          <div class="cv-block">
+            <h2 class="cv-block-title">Presentations</h2>
+            <ul class="cv-entries">
+              <li class="cv-row">
+                <span class="cv-year">2026</span>
+                <div class="cv-detail">
+                  <strong>General Conference of the European Consortium for Political Research (ECPR)</strong> — “Establishment Parties in Opposition: A Comparative Perspective on the Cases of the Congress Party (INC) in India and the Republican People's Party (CHP) in Turkey,” with Prof. Kürşat Çınar.
+                </div>
+              </li>
+              <li class="cv-row">
+                <span class="cv-year">2026</span>
+                <div class="cv-detail">
+                  <strong>Scotland Network of Turkish Politics</strong> — “Federalism, Subnational Autonomy, and Democratic Backsliding: A Large-N Analysis.”
+                </div>
+              </li>
+              <li class="cv-row">
+                <span class="cv-year">2025</span>
+                <div class="cv-detail">
+                  <strong>Turkish Political Science Association</strong> — “Establishment and Anti-establishment Parties: The Cases of India and Turkey.”
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Academic & Professional Experience -->
+          <div class="cv-block">
+            <h2 class="cv-block-title">Academic &amp; Professional Experience</h2>
+            <ul class="cv-entries">
+              <li class="cv-row">
+                <span class="cv-year">2026–</span>
+                <div class="cv-detail">
+                  <strong>Data Analyst</strong>, <em class="institution">Angora Research</em>, Ankara, Turkey
+                </div>
+              </li>
+              <li class="cv-row">
+                <span class="cv-year">2024–2025</span>
+                <div class="cv-detail">
+                  <strong>Teaching Assistant</strong>, <em class="institution">Sabancı University</em>, Istanbul, Turkey — Facilitated discussion hours and graded coursework for <em>SPS102 – Humanity and Society</em>.
+                </div>
+              </li>
+              <li class="cv-row">
+                <span class="cv-year">2023</span>
+                <div class="cv-detail">
+                  <strong>Research Intern</strong>, <em class="institution">AVİM (Center for Eurasian Studies)</em>, Ankara, Turkey
+                </div>
+              </li>
+            </ul>
+          </div>
+
           <!-- Fellowships, Honors & Grants -->
           <div class="cv-block">
-            <h3 class="cv-block-title">Fellowships, Honors &amp; Grants</h3>
+            <h2 class="cv-block-title">Fellowships, Honors &amp; Grants</h2>
             <ul class="cv-entries">
               <li class="cv-row">
                 <span class="cv-year">2026</span>
@@ -418,7 +518,7 @@
 
           <!-- Trainings & Certificates -->
           <div class="cv-block">
-            <h3 class="cv-block-title">Trainings &amp; Certificates</h3>
+            <h2 class="cv-block-title">Trainings &amp; Certificates</h2>
             <ul class="cv-entries">
               <li class="cv-row">
                 <span class="cv-year">2026</span>
@@ -429,7 +529,7 @@
 
           <!-- Skills -->
           <div class="cv-block">
-            <h3 class="cv-block-title">Skills</h3>
+            <h2 class="cv-block-title">Skills</h2>
             <ul class="cv-entries">
               <li class="cv-row">
                 <span class="cv-year">Languages</span>
@@ -444,7 +544,7 @@
 
           <!-- Extra-Curricular Activities -->
           <div class="cv-block">
-            <h3 class="cv-block-title">Extra-Curricular Activities</h3>
+            <h2 class="cv-block-title">Extra-Curricular Activities</h2>
             <ul class="cv-entries">
               <li class="cv-row">
                 <span class="cv-year">2022–2025</span>
@@ -463,7 +563,7 @@
 
           <!-- References -->
           <div class="cv-block cv-block-last">
-            <h3 class="cv-block-title">References</h3>
+            <h2 class="cv-block-title">References</h2>
             <p class="references-note">Academic references are available upon request.</p>
           </div>
         </div>
@@ -481,7 +581,6 @@
         <a href="mailto:k.acun.1@research.gla.ac.uk">Email</a>
         <a href="https://www.linkedin.com/in/kutluacun" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/kutluacun" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="#top">Top ↑</a>
       </div>
     </div>
   </footer>
