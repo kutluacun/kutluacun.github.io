@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  /* 1. Color Theme Toggle (defaults cleanly to Light Editorial Mode) */
+  /* 1. Color Theme Toggle (defaults to Light Archival Mode) */
   const root = document.documentElement;
   const themeToggle = document.getElementById('theme-toggle');
   const savedTheme = localStorage.getItem('theme');
@@ -41,39 +41,54 @@
     });
   }
 
-  /* 3. Scroll-Spy for Active Navigation Link */
+  /* 3. Single-Active Scroll-Spy */
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-  const sections = navLinks
+  const sectionPairs = navLinks
     .map(function (link) {
       const id = link.getAttribute('href');
-      return id && id.startsWith('#') ? document.querySelector(id) : null;
+      const el = id && id.startsWith('#') ? document.querySelector(id) : null;
+      return el ? { link: link, el: el } : null;
     })
     .filter(Boolean);
 
-  if ('IntersectionObserver' in window && sections.length > 0) {
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            const targetId = '#' + entry.target.id;
-            navLinks.forEach(function (link) {
-              link.classList.toggle('is-active', link.getAttribute('href') === targetId);
-            });
-          }
-        });
-      },
-      {
-        rootMargin: '-25% 0px -60% 0px',
-        threshold: 0
-      }
-    );
+  let ticking = false;
+  function updateActiveNav() {
+    ticking = false;
+    if (sectionPairs.length === 0) return;
 
-    sections.forEach(function (section) {
-      observer.observe(section);
+    const scrollBottom = window.scrollY + window.innerHeight;
+    const docHeight = document.documentElement.scrollHeight;
+    let activePair = sectionPairs[0];
+
+    if (docHeight - scrollBottom < 40) {
+      activePair = sectionPairs[sectionPairs.length - 1];
+    } else {
+      const marker = window.scrollY + Math.max(140, Math.round(window.innerHeight * 0.28));
+      for (let i = 0; i < sectionPairs.length; i++) {
+        if (sectionPairs[i].el.offsetTop <= marker) {
+          activePair = sectionPairs[i];
+        }
+      }
+    }
+
+    sectionPairs.forEach(function (pair) {
+      pair.link.classList.toggle('is-active', pair === activePair);
     });
   }
 
-  /* 4. Copy Email Helper */
+  window.addEventListener(
+    'scroll',
+    function () {
+      if (!ticking) {
+        window.requestAnimationFrame(updateActiveNav);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+  updateActiveNav();
+
+  /* 4. Copy Helpers */
   function copyText(text, button, defaultLabel) {
     if (!navigator.clipboard) {
       return;
@@ -97,7 +112,7 @@
   }
 
   /* 5. BibTeX Citation Drawers & Copy */
-  document.querySelectorAll('.cite-toggle').forEach(function (btn) {
+  document.querySelectorAll('.cite-link').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const targetId = btn.getAttribute('data-target');
       const panel = targetId ? document.getElementById(targetId) : null;
