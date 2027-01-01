@@ -54,7 +54,7 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skip_link">Skip to main content</a>
 
   <!-- Top University Accent Bar & Tab Navigation -->
   <header class="site-header" id="site-header">
@@ -65,24 +65,30 @@
         <nav class="site-nav" id="primary-nav" aria-label="Primary Navigation">
           <ul class="nav-list" role="tablist">
             <li role="presentation">
-              <a href="#about" id="tab-about" class="nav-link is-active" role="tab" aria-selected="true" aria-controls="panel-about" data-tab="about">About</a>
+              <a href="#about" id="tab-about" class="nav-link is-active" role="tab" aria-selected="true" aria-controls="panel-about" data-tab="about" data-i18n="nav_about">About</a>
             </li>
             <li role="presentation">
-              <a href="#research" id="tab-research" class="nav-link" role="tab" aria-selected="false" aria-controls="panel-research" data-tab="research">Research</a>
+              <a href="#research" id="tab-research" class="nav-link" role="tab" aria-selected="false" aria-controls="panel-research" data-tab="research" data-i18n="nav_research">Research</a>
             </li>
             <li role="presentation">
-              <a href="#presentations" id="tab-presentations" class="nav-link" role="tab" aria-selected="false" aria-controls="panel-presentations" data-tab="presentations">Presentations</a>
+              <a href="#presentations" id="tab-presentations" class="nav-link" role="tab" aria-selected="false" aria-controls="panel-presentations" data-tab="presentations" data-i18n="nav_presentations">Presentations</a>
             </li>
             <li role="presentation">
-              <a href="#experience" id="tab-experience" class="nav-link" role="tab" aria-selected="false" aria-controls="panel-experience" data-tab="experience">Teaching &amp; Experience</a>
+              <a href="#experience" id="tab-experience" class="nav-link" role="tab" aria-selected="false" aria-controls="panel-experience" data-tab="experience" data-i18n="nav_experience">Teaching &amp; Experience</a>
             </li>
             <li role="presentation">
-              <a href="#cv" id="tab-cv" class="nav-link" role="tab" aria-selected="false" aria-controls="panel-cv" data-tab="cv">CV</a>
+              <a href="#cv" id="tab-cv" class="nav-link" role="tab" aria-selected="false" aria-controls="panel-cv" data-tab="cv" data-i18n="nav_cv">CV</a>
             </li>
           </ul>
         </nav>
 
         <div class="header-actions">
+          <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to Turkish" title="Türkçe / English">
+            <span class="lang-option is-active" data-lang-label="en">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-option" data-lang-label="tr">TR</span>
+          </button>
+
           <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch between white and black background" title="Switch white / black theme">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
@@ -112,23 +118,23 @@
     <section class="tab-panel hero" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
       <div class="container hero-layout">
         <div class="hero-main">
-          <p class="eyebrow">University of Glasgow · Glasgow, United Kingdom</p>
+          <p class="eyebrow" data-i18n="about_eyebrow">University of Glasgow · Glasgow, United Kingdom</p>
           <h1 class="scholar-name">Kutlu Acun</h1>
-          <p class="scholar-role">Ph.D. Candidate in Political Science</p>
+          <p class="scholar-role" data-i18n="about_role">Ph.D. Candidate in Political Science</p>
           <div class="title-rule" aria-hidden="true"></div>
 
           <div class="bio-prose">
-            <p>
+            <p data-i18n-html="about_bio_1">
               I am a Ph.D. candidate in Political Science at the <strong>University of Glasgow</strong>. My research lies in comparative politics, examining how political institutions and party systems shape democratic resilience and erosion.
             </p>
-            <p>
+            <p data-i18n-html="about_bio_2">
               Specifically, I study when <em>federalism and subnational autonomy</em> can constrain democratic backsliding, as well as how <em>establishment parties</em> respond to electoral and institutional challenges in opposition—combining large-N cross-national analyses with comparative case studies of India and Turkey.
             </p>
           </div>
 
           <div class="hero-actions">
             <a class="btn-academic" href="#cv" data-tab-trigger="cv">
-              <span>Curriculum Vitae</span>
+              <span data-i18n="about_cta_cv">Curriculum Vitae</span>
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 10h12M11 5l5 5-5 5"></path>
               </svg>
@@ -140,7 +146,7 @@
                   <rect x="3" y="5" width="18" height="14" rx="1.5"></rect>
                   <path d="M3 7l9 6 9-6"></path>
                 </svg>
-                <span>Email</span>
+                <span data-i18n="link_email">Email</span>
               </a>
               <span class="link-sep" aria-hidden="true">/</span>
               <a class="text-link" href="https://www.linkedin.com/in/kutluacun" target="_blank" rel="noopener noreferrer">
@@ -155,39 +161,39 @@
         </div>
 
         <aside class="dossier" aria-label="Academic Profile">
-          <h2 class="dossier-heading">Academic Profile</h2>
+          <h2 class="dossier-heading" data-i18n="dossier_heading">Academic Profile</h2>
           <dl class="dossier-list">
             <div class="dossier-group">
-              <dt>Affiliation</dt>
-              <dd>
+              <dt data-i18n="dossier_affiliation_dt">Affiliation</dt>
+              <dd data-i18n-html="dossier_affiliation_dd">
                 <strong>University of Glasgow</strong><br>
                 <span class="dossier-sub">Glasgow, United Kingdom</span>
               </dd>
             </div>
 
             <div class="dossier-group">
-              <dt>Research Fields</dt>
+              <dt data-i18n="dossier_fields_dt">Research Fields</dt>
               <dd>
                 <ul class="field-list">
-                  <li>Comparative Politics</li>
-                  <li>Democratic Backsliding</li>
-                  <li>Federalism &amp; Subnational Autonomy</li>
-                  <li>Political Parties</li>
-                  <li>Indian Politics</li>
+                  <li data-i18n="field_1">Comparative Politics</li>
+                  <li data-i18n="field_2">Democratic Backsliding</li>
+                  <li data-i18n="field_3">Federalism &amp; Subnational Autonomy</li>
+                  <li data-i18n="field_4">Political Parties</li>
+                  <li data-i18n="field_5">Indian Politics</li>
                 </ul>
               </dd>
             </div>
 
             <div class="dossier-group">
-              <dt>Methods &amp; Software</dt>
+              <dt data-i18n="dossier_methods_dt">Methods &amp; Software</dt>
               <dd class="dossier-inline">Stata · R · LaTeX · Markdown · SQP</dd>
             </div>
 
             <div class="dossier-group">
-              <dt>Correspondence</dt>
+              <dt data-i18n="dossier_correspondence_dt">Correspondence</dt>
               <dd class="email-row">
                 <a class="email-link" href="mailto:k.acun.1@research.gla.ac.uk">k.acun.1@research.gla.ac.uk</a>
-                <button type="button" class="copy-inline-btn" id="copy-email-btn" data-copy="k.acun.1@research.gla.ac.uk" aria-label="Copy email address">
+                <button type="button" class="copy-inline-btn" id="copy-email-btn" data-copy="k.acun.1@research.gla.ac.uk" data-i18n="btn_copy" aria-label="Copy email address">
                   Copy
                 </button>
               </dd>
@@ -203,26 +209,26 @@
     <section class="tab-panel page-section" id="panel-research" role="tabpanel" aria-labelledby="tab-research" hidden>
       <div class="container">
         <div class="section-header">
-          <h1 class="page-heading">Research &amp; Working Papers</h1>
+          <h1 class="page-heading" data-i18n="research_heading">Research &amp; Working Papers</h1>
         </div>
 
         <div class="paper-ledger">
           <article class="paper-entry">
             <div class="paper-margin">
-              <span class="paper-status">Under Review</span>
-              <span class="paper-year">Working Paper</span>
+              <span class="paper-status" data-i18n="status_under_review">Under Review</span>
+              <span class="paper-year" data-i18n="label_working_paper">Working Paper</span>
             </div>
             <div class="paper-body">
               <h2 class="paper-title">
                 When Can Federalism Constrain Democratic Backsliding? Subnational Authority and Party Competition
               </h2>
-              <p class="paper-authors">Sole-authored</p>
-              <p class="paper-keywords">
+              <p class="paper-authors" data-i18n="paper1_authors">Sole-authored</p>
+              <p class="paper-keywords" data-i18n-html="paper1_keywords">
                 <span>Topics:</span> Federalism · Subnational Authority · Democratic Backsliding · Party Competition
               </p>
               <div class="paper-actions">
                 <button type="button" class="cite-link" data-target="bibtex-federalism" aria-expanded="false">
-                  <span>Cite (BibTeX)</span>
+                  <span data-i18n="btn_cite">Cite (BibTeX)</span>
                   <svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 6l4 4 4-4"></path>
                   </svg>
@@ -235,27 +241,27 @@
   note   = {Working paper, under review},
   year   = {2026}
 }</code></pre>
-                <button type="button" class="copy-bibtex-btn" data-copy-target="bibtex-federalism">Copy BibTeX</button>
+                <button type="button" class="copy-bibtex-btn" data-copy-target="bibtex-federalism" data-i18n="btn_copy_bibtex">Copy BibTeX</button>
               </div>
             </div>
           </article>
 
           <article class="paper-entry">
             <div class="paper-margin">
-              <span class="paper-status">Under Review</span>
-              <span class="paper-year">Working Paper</span>
+              <span class="paper-status" data-i18n="status_under_review">Under Review</span>
+              <span class="paper-year" data-i18n="label_working_paper">Working Paper</span>
             </div>
             <div class="paper-body">
               <h2 class="paper-title">
                 Establishment Parties in Opposition: The Congress Party (INC) and the Republican People's Party (CHP) in Comparative Perspective
               </h2>
-              <p class="paper-authors">With Prof. Kürşat Çınar</p>
-              <p class="paper-keywords">
+              <p class="paper-authors" data-i18n="paper2_authors">With Prof. Kürşat Çınar</p>
+              <p class="paper-keywords" data-i18n-html="paper2_keywords">
                 <span>Topics:</span> Establishment Parties · Opposition Politics · Indian Politics (INC) · Turkish Politics (CHP)
               </p>
               <div class="paper-actions">
                 <button type="button" class="cite-link" data-target="bibtex-opposition" aria-expanded="false">
-                  <span>Cite (BibTeX)</span>
+                  <span data-i18n="btn_cite">Cite (BibTeX)</span>
                   <svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 6l4 4 4-4"></path>
                   </svg>
@@ -268,14 +274,14 @@
   note   = {Working paper, under review},
   year   = {2026}
 }</code></pre>
-                <button type="button" class="copy-bibtex-btn" data-copy-target="bibtex-opposition">Copy BibTeX</button>
+                <button type="button" class="copy-bibtex-btn" data-copy-target="bibtex-opposition" data-i18n="btn_copy_bibtex">Copy BibTeX</button>
               </div>
             </div>
           </article>
         </div>
 
         <aside class="editorial-note">
-          <p>
+          <p data-i18n-html="research_workflow">
             <strong>Replication &amp; Research Workflow:</strong> Statistical scripts, replication materials, and academic workflow templates (Stata, R, and LaTeX/Overleaf) are maintained on <a href="https://github.com/kutluacun" target="_blank" rel="noopener noreferrer">GitHub</a>.
           </p>
         </aside>
@@ -288,15 +294,15 @@
     <section class="tab-panel page-section" id="panel-presentations" role="tabpanel" aria-labelledby="tab-presentations" hidden>
       <div class="container">
         <div class="section-header">
-          <h1 class="page-heading">Conference Presentations</h1>
+          <h1 class="page-heading" data-i18n="presentations_heading">Conference Presentations</h1>
         </div>
 
         <ol class="ledger-list">
           <li class="ledger-item">
             <div class="ledger-year">2026</div>
             <div class="ledger-content">
-              <h2 class="ledger-venue">General Conference of the European Consortium for Political Research (ECPR)</h2>
-              <p class="ledger-desc">
+              <h2 class="ledger-venue" data-i18n="pres1_venue">General Conference of the European Consortium for Political Research (ECPR)</h2>
+              <p class="ledger-desc" data-i18n="pres1_desc">
                 “Establishment Parties in Opposition: A Comparative Perspective on the Cases of the Congress Party (INC) in India and the Republican People's Party (CHP) in Turkey,” with Prof. Kürşat Çınar.
               </p>
             </div>
@@ -315,7 +321,7 @@
           <li class="ledger-item">
             <div class="ledger-year">2025</div>
             <div class="ledger-content">
-              <h2 class="ledger-venue">Turkish Political Science Association</h2>
+              <h2 class="ledger-venue" data-i18n="pres3_venue">Turkish Political Science Association</h2>
               <p class="ledger-desc">
                 “Establishment and Anti-establishment Parties: The Cases of India and Turkey.”
               </p>
@@ -331,41 +337,41 @@
     <section class="tab-panel page-section" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
       <div class="container">
         <div class="section-header">
-          <h1 class="page-heading">Teaching &amp; Experience</h1>
+          <h1 class="page-heading" data-i18n="experience_heading">Teaching &amp; Experience</h1>
         </div>
 
         <div class="two-col-grid">
           <div class="exp-column">
-            <h2 class="column-heading">Academic &amp; Teaching</h2>
+            <h2 class="column-heading" data-i18n="exp_col_academic">Academic &amp; Teaching</h2>
             <div class="exp-entry">
               <div class="exp-head">
-                <span class="exp-role">Teaching Assistant</span>
+                <span class="exp-role" data-i18n="exp_ta_role">Teaching Assistant</span>
                 <span class="exp-dates">2024–2025</span>
               </div>
-              <p class="exp-org">Sabancı University, Istanbul, Turkey</p>
+              <p class="exp-org" data-i18n="exp_ta_org">Sabancı University, Istanbul, Turkey</p>
               <ul class="exp-bullets">
-                <li>Facilitated discussion hours for <em>SPS102 – Humanity and Society</em>, a mandatory foundational course for all freshman students.</li>
-                <li>Graded midterms, final exams, and written assignments.</li>
+                <li data-i18n-html="exp_ta_bullet1">Facilitated discussion hours for <em>SPS102 – Humanity and Society</em>, a mandatory foundational course for all freshman students.</li>
+                <li data-i18n="exp_ta_bullet2">Graded midterms, final exams, and written assignments.</li>
               </ul>
             </div>
           </div>
 
           <div class="exp-column">
-            <h2 class="column-heading">Research &amp; Analytical</h2>
+            <h2 class="column-heading" data-i18n="exp_col_research">Research &amp; Analytical</h2>
             <div class="exp-entry">
               <div class="exp-head">
-                <span class="exp-role">Data Analyst</span>
-                <span class="exp-dates">2026–present</span>
+                <span class="exp-role" data-i18n="exp_da_role">Data Analyst</span>
+                <span class="exp-dates" data-i18n="exp_da_dates">2026–present</span>
               </div>
-              <p class="exp-org">Angora Research, Ankara, Turkey</p>
+              <p class="exp-org" data-i18n="exp_da_org">Angora Research, Ankara, Turkey</p>
             </div>
 
             <div class="exp-entry">
               <div class="exp-head">
-                <span class="exp-role">Research Intern</span>
+                <span class="exp-role" data-i18n="exp_intern_role">Research Intern</span>
                 <span class="exp-dates">2023</span>
               </div>
-              <p class="exp-org">AVİM (Center for Eurasian Studies), Ankara, Turkey</p>
+              <p class="exp-org" data-i18n="exp_intern_org">AVİM (Center for Eurasian Studies), Ankara, Turkey</p>
             </div>
           </div>
         </div>
@@ -378,14 +384,14 @@
     <section class="tab-panel page-section" id="panel-cv" role="tabpanel" aria-labelledby="tab-cv" hidden>
       <div class="container">
         <div class="section-header section-header-split">
-          <h1 class="page-heading">Curriculum Vitae</h1>
+          <h1 class="page-heading" data-i18n="cv_heading">Curriculum Vitae</h1>
           <button type="button" class="btn-outline print-btn" id="print-cv-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 6 2 18 2 18 9"></polyline>
               <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
               <rect x="6" y="14" width="12" height="8"></rect>
             </svg>
-            <span>Print / Save as PDF</span>
+            <span data-i18n="btn_print_cv">Print / Save as PDF</span>
           </button>
         </div>
 
@@ -393,39 +399,39 @@
           <div class="cv-print-masthead">
             <div class="cv-print-left">
               <p class="cv-print-name">Kutlu Acun</p>
-              <p class="cv-print-role">Ph.D. Candidate in Political Science</p>
+              <p class="cv-print-role" data-i18n="cv_print_role">Ph.D. Candidate in Political Science</p>
             </div>
             <div class="cv-print-right">
-              <p>University of Glasgow · Glasgow, United Kingdom</p>
+              <p data-i18n="cv_print_loc">University of Glasgow · Glasgow, United Kingdom</p>
               <p>k.acun.1@research.gla.ac.uk · linkedin.com/in/kutluacun</p>
             </div>
           </div>
 
           <!-- Education -->
           <div class="cv-block">
-            <h2 class="cv-block-title">Education</h2>
+            <h2 class="cv-block-title" data-i18n="cv_sec_education">Education</h2>
             <ul class="cv-entries">
               <li class="cv-row">
                 <span class="cv-year">2025–</span>
-                <div class="cv-detail">
+                <div class="cv-detail" data-i18n-html="cv_edu_1">
                   <strong>Ph.D. in Political Science</strong>, <em class="institution">University of Glasgow</em>, Glasgow, United Kingdom
                 </div>
               </li>
               <li class="cv-row">
                 <span class="cv-year">2024–2025</span>
-                <div class="cv-detail">
+                <div class="cv-detail" data-i18n-html="cv_edu_2">
                   <strong>Ph.D. in Political Science</strong>, <em class="institution">Sabancı University</em>, Istanbul, Turkey
                 </div>
               </li>
               <li class="cv-row">
                 <span class="cv-year">2021–2024</span>
-                <div class="cv-detail">
+                <div class="cv-detail" data-i18n-html="cv_edu_3">
                   <strong>M.A. in Political Science and Public Administration</strong>, <em class="institution">Middle East Technical University</em>, Ankara, Turkey
                 </div>
               </li>
               <li class="cv-row">
                 <span class="cv-year">2016–2021</span>
-                <div class="cv-detail">
+                <div class="cv-detail" data-i18n-html="cv_edu_4">
                   <strong>B.A. in Political Science and International Relations</strong>, <em class="institution">TED University</em>, Ankara, Turkey
                 </div>
               </li>
@@ -434,17 +440,17 @@
 
           <!-- Working Papers -->
           <div class="cv-block">
-            <h2 class="cv-block-title">Working Papers</h2>
+            <h2 class="cv-block-title" data-i18n="cv_sec_papers">Working Papers</h2>
             <ul class="cv-entries">
               <li class="cv-row">
-                <span class="cv-year">Under Review</span>
+                <span class="cv-year" data-i18n="status_under_review">Under Review</span>
                 <div class="cv-detail">
                   “When Can Federalism Constrain Democratic Backsliding? Subnational Authority and Party Competition.”
                 </div>
               </li>
               <li class="cv-row">
-                <span class="cv-year">Under Review</span>
-                <div class="cv-detail">
+                <span class="cv-year" data-i18n="status_under_review">Under Review</span>
+                <div class="cv-detail" data-i18n="cv_paper2">
                   “Establishment Parties in Opposition: The Congress Party (INC) and the Republican People's Party (CHP) in Comparative Perspective,” with Prof. Kürşat Çınar.
                 </div>
               </li>
@@ -453,11 +459,11 @@
 
           <!-- Presentations -->
           <div class="cv-block">
-            <h2 class="cv-block-title">Presentations</h2>
+            <h2 class="cv-block-title" data-i18n="cv_sec_presentations">Presentations</h2>
             <ul class="cv-entries">
               <li class="cv-row">
                 <span class="cv-year">2026</span>
-                <div class="cv-detail">
+                <div class="cv-detail" data-i18n-html="cv_pres1">
                   <strong>General Conference of the European Consortium for Political Research (ECPR)</strong> — “Establishment Parties in Opposition: A Comparative Perspective on the Cases of the Congress Party (INC) in India and the Republican People's Party (CHP) in Turkey,” with Prof. Kürşat Çınar.
                 </div>
               </li>
@@ -469,7 +475,7 @@
               </li>
               <li class="cv-row">
                 <span class="cv-year">2025</span>
-                <div class="cv-detail">
+                <div class="cv-detail" data-i18n-html="cv_pres3">
                   <strong>Turkish Political Science Association</strong> — “Establishment and Anti-establishment Parties: The Cases of India and Turkey.”
                 </div>
               </li>
@@ -478,23 +484,23 @@
 
           <!-- Academic & Professional Experience -->
           <div class="cv-block">
-            <h2 class="cv-block-title">Academic &amp; Professional Experience</h2>
+            <h2 class="cv-block-title" data-i18n="cv_sec_experience">Academic &amp; Professional Experience</h2>
             <ul class="cv-entries">
               <li class="cv-row">
                 <span class="cv-year">2026–</span>
-                <div class="cv-detail">
+                <div class="cv-detail" data-i18n-html="cv_exp1">
                   <strong>Data Analyst</strong>, <em class="institution">Angora Research</em>, Ankara, Turkey
                 </div>
               </li>
               <li class="cv-row">
                 <span class="cv-year">2024–2025</span>
-                <div class="cv-detail">
+                <div class="cv-detail" data-i18n-html="cv_exp2">
                   <strong>Teaching Assistant</strong>, <em class="institution">Sabancı University</em>, Istanbul, Turkey — Facilitated discussion hours and graded coursework for <em>SPS102 – Humanity and Society</em>.
                 </div>
               </li>
               <li class="cv-row">
                 <span class="cv-year">2023</span>
-                <div class="cv-detail">
+                <div class="cv-detail" data-i18n-html="cv_exp3">
                   <strong>Research Intern</strong>, <em class="institution">AVİM (Center for Eurasian Studies)</em>, Ankara, Turkey
                 </div>
               </li>
@@ -503,40 +509,40 @@
 
           <!-- Fellowships, Honors & Grants -->
           <div class="cv-block">
-            <h2 class="cv-block-title">Fellowships, Honors &amp; Grants</h2>
+            <h2 class="cv-block-title" data-i18n="cv_sec_grants">Fellowships, Honors &amp; Grants</h2>
             <ul class="cv-entries">
               <li class="cv-row">
                 <span class="cv-year">2026</span>
-                <div class="cv-detail"><strong>Research Support Grant</strong></div>
+                <div class="cv-detail" data-i18n-html="cv_grant1"><strong>Research Support Grant</strong></div>
               </li>
               <li class="cv-row">
                 <span class="cv-year">2016–2021</span>
-                <div class="cv-detail"><strong>Comprehensive Merit Scholarship</strong>, <em class="institution">TED University</em></div>
+                <div class="cv-detail" data-i18n-html="cv_grant2"><strong>Comprehensive Merit Scholarship</strong>, <em class="institution">TED University</em></div>
               </li>
             </ul>
           </div>
 
           <!-- Trainings & Certificates -->
           <div class="cv-block">
-            <h2 class="cv-block-title">Trainings &amp; Certificates</h2>
+            <h2 class="cv-block-title" data-i18n="cv_sec_trainings">Trainings &amp; Certificates</h2>
             <ul class="cv-entries">
               <li class="cv-row">
                 <span class="cv-year">2026</span>
-                <div class="cv-detail"><strong>Survey Design</strong>, <em class="institution">RECSM Summer School</em></div>
+                <div class="cv-detail" data-i18n-html="cv_training1"><strong>Survey Design</strong>, <em class="institution">RECSM Summer School</em></div>
               </li>
             </ul>
           </div>
 
           <!-- Skills -->
           <div class="cv-block">
-            <h2 class="cv-block-title">Skills</h2>
+            <h2 class="cv-block-title" data-i18n="cv_sec_skills">Skills</h2>
             <ul class="cv-entries">
               <li class="cv-row">
-                <span class="cv-year">Languages</span>
-                <div class="cv-detail">Turkish (Native), English (Fluent, IELTS Score: 8)</div>
+                <span class="cv-year" data-i18n="cv_skill_lang_label">Languages</span>
+                <div class="cv-detail" data-i18n="cv_skill_lang_val">Turkish (Native), English (Fluent, IELTS Score: 8)</div>
               </li>
               <li class="cv-row">
-                <span class="cv-year">Software</span>
+                <span class="cv-year" data-i18n="cv_skill_soft_label">Software</span>
                 <div class="cv-detail">Stata, R, LaTeX, Overleaf, Markdown, SQP, Microsoft Office</div>
               </li>
             </ul>
@@ -544,17 +550,17 @@
 
           <!-- Extra-Curricular Activities -->
           <div class="cv-block">
-            <h2 class="cv-block-title">Extra-Curricular Activities</h2>
+            <h2 class="cv-block-title" data-i18n="cv_sec_extra">Extra-Curricular Activities</h2>
             <ul class="cv-entries">
               <li class="cv-row">
                 <span class="cv-year">2022–2025</span>
-                <div class="cv-detail">
+                <div class="cv-detail" data-i18n-html="cv_extra1">
                   <strong>Bağlama Player and Teacher</strong>, <em class="institution">Türk Halk Bilimi Topluluğu (THBT)</em> and its Choir, Middle East Technical University
                 </div>
               </li>
               <li class="cv-row">
                 <span class="cv-year">2016–2018</span>
-                <div class="cv-detail">
+                <div class="cv-detail" data-i18n-html="cv_extra2">
                   <strong>Hult Prize Campus Director</strong>, <em class="institution">TED University</em>, Ankara, Turkey
                 </div>
               </li>
@@ -563,8 +569,8 @@
 
           <!-- References -->
           <div class="cv-block cv-block-last">
-            <h2 class="cv-block-title">References</h2>
-            <p class="references-note">Academic references are available upon request.</p>
+            <h2 class="cv-block-title" data-i18n="cv_sec_refs">References</h2>
+            <p class="references-note" data-i18n="cv_refs_note">Academic references are available upon request.</p>
           </div>
         </div>
       </div>
@@ -575,10 +581,10 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <p class="footer-name">Kutlu Acun</p>
-        <p class="footer-meta">Ph.D. Candidate in Political Science · University of Glasgow · Last updated November 2026</p>
+        <p class="footer-meta" data-i18n="footer_meta">Ph.D. Candidate in Political Science · University of Glasgow · Last updated November 2026</p>
       </div>
       <div class="footer-links">
-        <a href="mailto:k.acun.1@research.gla.ac.uk">Email</a>
+        <a href="mailto:k.acun.1@research.gla.ac.uk" data-i18n="link_email">Email</a>
         <a href="https://www.linkedin.com/in/kutluacun" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/kutluacun" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
